@@ -27,4 +27,17 @@ public class User {
     private String email;
     @Column(nullable = false)
     private String password;
+
+    private String headline;
+
+    private String bio;
+
+    private String location;
+
+    private String company;
+
+    private String profileImage;
+
+    @Column(length = 1000)
+    private String skills;
 }
