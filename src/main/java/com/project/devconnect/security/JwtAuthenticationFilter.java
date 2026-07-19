@@ -13,8 +13,9 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import com.project.devconnect.security.CustomUserDetailsService;
 import com.project.devconnect.security.JwtService;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter{
     
     private final JwtService jwtService;
