@@ -30,4 +30,6 @@ public class PostResponse {
     private Long userId;
 
     private String authorName;
+
+    private long likes;
 }

@@ -7,6 +7,7 @@ import com.project.devconnect.entity.Post;
 import com.project.devconnect.entity.User;
 import com.project.devconnect.repository.PostRepository;
 import com.project.devconnect.repository.UserRepository;
+import com.project.devconnect.repository.LikeRepository;
 import com.project.devconnect.service.PostService;
 import org.springframework.stereotype.Service;
 
@@ -17,11 +18,13 @@ public class PostServiceImpl implements PostService {
 
     private final PostRepository postRepository;
     private final UserRepository userRepository;
+    private final LikeRepository likeRepository;
 
     public PostServiceImpl(PostRepository postRepository,
-                           UserRepository userRepository) {
+                           UserRepository userRepository, LikeRepository likeRepository) {
         this.postRepository = postRepository;
         this.userRepository = userRepository;
+        this.likeRepository = likeRepository;
     }
 
     @Override
@@ -100,7 +103,7 @@ public class PostServiceImpl implements PostService {
 
         postRepository.delete(post);
     }
-    
+
     private PostResponse mapToResponse(Post post) {
 
     return PostResponse.builder()
@@ -112,6 +115,7 @@ public class PostServiceImpl implements PostService {
             .updatedAt(post.getUpdatedAt())
             .userId(post.getUser().getId())
             .authorName(post.getUser().getName())
+            .likes(likeRepository.countByPost(post))
             .build();
 }
 }
