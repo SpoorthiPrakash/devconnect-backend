@@ -9,6 +9,12 @@ import jakarta.persistence.Column;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.FetchType;
+import com.project.devconnect.entity.Post;
+
 
 
 @Entity
@@ -40,4 +46,7 @@ public class User {
 
     @Column(length = 1000)
     private String skills;
+
+    @OneToMany(mappedBy = "user",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    private List<Post> posts;
 }

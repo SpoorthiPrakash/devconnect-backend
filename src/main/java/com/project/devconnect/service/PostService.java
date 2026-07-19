@@ -1,0 +1,20 @@
+package com.project.devconnect.service;
+
+import com.project.devconnect.dto.post.CreatePostRequest;
+import com.project.devconnect.dto.post.PostResponse;
+import com.project.devconnect.dto.post.UpdatePostRequest;
+
+import java.util.List;
+
+public interface PostService {
+
+    PostResponse createPost(String email, CreatePostRequest request);
+
+    List<PostResponse> getAllPosts();
+
+    PostResponse getPost(Long id);
+
+    PostResponse updatePost(Long id, String email, UpdatePostRequest request);
+
+    void deletePost(Long id, String email);
+}
