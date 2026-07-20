@@ -10,6 +10,7 @@ import com.project.devconnect.repository.UserRepository;
 import com.project.devconnect.repository.LikeRepository;
 import com.project.devconnect.service.PostService;
 import org.springframework.stereotype.Service;
+import com.project.devconnect.repository.CommentRepository;
 
 import java.util.List;
 
@@ -19,12 +20,14 @@ public class PostServiceImpl implements PostService {
     private final PostRepository postRepository;
     private final UserRepository userRepository;
     private final LikeRepository likeRepository;
+    private final CommentRepository commentRepository;
 
     public PostServiceImpl(PostRepository postRepository,
-                           UserRepository userRepository, LikeRepository likeRepository) {
+                           UserRepository userRepository, LikeRepository likeRepository, CommentRepository commentRepository) {
         this.postRepository = postRepository;
         this.userRepository = userRepository;
         this.likeRepository = likeRepository;
+        this.commentRepository = commentRepository;
     }
 
     @Override
@@ -116,6 +119,7 @@ public class PostServiceImpl implements PostService {
             .userId(post.getUser().getId())
             .authorName(post.getUser().getName())
             .likes(likeRepository.countByPost(post))
+            .comments(commentRepository.countByPost(post))
             .build();
 }
 }
