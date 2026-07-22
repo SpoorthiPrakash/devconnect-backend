@@ -10,6 +10,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.springframework.data.domain.Page;
 
 @RestController
 @RequestMapping("/api/v1/posts")
@@ -31,9 +32,16 @@ public class PostController {
     }
 
     @GetMapping
-    public ResponseEntity<List<PostResponse>> getAllPosts() {
+    public ResponseEntity<Page<PostResponse>> getAllPosts(
+        @RequestParam(defaultValue = "0") int page,
 
-        return ResponseEntity.ok(postService.getAllPosts());
+        @RequestParam(defaultValue = "5") int size,
+
+        @RequestParam(defaultValue = "createdAt") String sortBy,
+
+        @RequestParam(defaultValue = "desc") String direction) {
+
+        return ResponseEntity.ok(postService.getAllPosts(page, size, sortBy, direction));
     }
 
     @GetMapping("/{id}")

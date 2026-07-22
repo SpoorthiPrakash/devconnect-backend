@@ -9,10 +9,16 @@ import com.project.devconnect.repository.PostRepository;
 import com.project.devconnect.repository.UserRepository;
 import com.project.devconnect.repository.LikeRepository;
 import com.project.devconnect.service.PostService;
+
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import com.project.devconnect.repository.CommentRepository;
 
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 @Service
 public class PostServiceImpl implements PostService {
@@ -49,11 +55,16 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public List<PostResponse> getAllPosts() {
-        return postRepository.findAll()
-        .stream()
-        .map(this::mapToResponse)
-        .toList();
+    public Page<PostResponse> getAllPosts(int page, int size, String sortBy, String direction) {
+        Sort sort = direction.equalsIgnoreCase("asc")
+        ? Sort.by(sortBy).ascending()
+        : Sort.by(sortBy).descending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<Post> posts = postRepository.findAll(pageable);
+
+        return posts.map(this::mapToResponse);
     }
 
     @Override
