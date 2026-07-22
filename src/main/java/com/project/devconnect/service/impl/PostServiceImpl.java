@@ -118,6 +118,25 @@ public class PostServiceImpl implements PostService {
         postRepository.delete(post);
     }
 
+    @Override
+    public Page<PostResponse> searchPosts(
+            String keyword,
+            int page,
+            int size,
+            String sortBy,
+            String direction) {
+
+        Sort sort = direction.equalsIgnoreCase("asc")
+                ? Sort.by(sortBy).ascending()
+                : Sort.by(sortBy).descending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<Post> posts = postRepository.searchPosts(keyword, pageable);
+
+        return posts.map(this::mapToResponse);
+}
+
     private PostResponse mapToResponse(Post post) {
 
     return PostResponse.builder()
@@ -132,5 +151,6 @@ public class PostServiceImpl implements PostService {
             .likes(likeRepository.countByPost(post))
             .comments(commentRepository.countByPost(post))
             .build();
-}
+    }
+
 }

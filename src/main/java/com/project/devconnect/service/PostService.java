@@ -18,4 +18,12 @@ public interface PostService {
     PostResponse updatePost(Long id, String email, UpdatePostRequest request);
 
     void deletePost(Long id, String email);
+
+    Page<PostResponse> searchPosts(
+        String keyword,
+        int page,
+        int size,
+        String sortBy,
+        String direction
+   );
 }

@@ -69,4 +69,29 @@ public class PostController {
 
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<Page<PostResponse>> searchPosts(
+
+            @RequestParam String keyword,
+
+            @RequestParam(defaultValue = "0") int page,
+
+            @RequestParam(defaultValue = "5") int size,
+
+            @RequestParam(defaultValue = "createdAt") String sortBy,
+
+            @RequestParam(defaultValue = "desc") String direction) {
+
+        return ResponseEntity.ok(
+
+                postService.searchPosts(
+                        keyword,
+                        page,
+                        size,
+                        sortBy,
+                        direction
+                )
+        );
+    }
 }
