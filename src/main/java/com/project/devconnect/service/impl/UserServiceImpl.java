@@ -9,8 +9,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.project.devconnect.dto.LoginRequest;
 import com.project.devconnect.dto.LoginResponse;
+import com.project.devconnect.security.CustomUserDetailsService;
 import com.project.devconnect.security.JwtService;
 import com.project.devconnect.exception.ResourceAlreadyExistsException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -18,11 +21,13 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
+    private final CustomUserDetailsService customUserDetailsService;
 
-    public UserServiceImpl(UserRepository userRepository, JwtService jwtService, PasswordEncoder passwordEncoder) {
+    public UserServiceImpl(UserRepository userRepository, JwtService jwtService, PasswordEncoder passwordEncoder, CustomUserDetailsService customUserDetailsService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.customUserDetailsService = customUserDetailsService;
     }
     
     @Override
@@ -47,5 +52,58 @@ public class UserServiceImpl implements UserService {
         }
         String token = jwtService.generateToken(user.getEmail());
         return new LoginResponse(token);
+    }
+
+    private User getCurrentUser() {
+
+    Authentication authentication =
+            SecurityContextHolder.getContext().getAuthentication();
+
+    String email = authentication.getName();
+
+    return userRepository.findByEmail(email)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+    }
+
+    @Override
+    public void followUser(Long userId) {
+
+        User currentUser = getCurrentUser();
+
+        User userToFollow = userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found"));
+
+        if (currentUser.getId().equals(userToFollow.getId())) {
+            throw new RuntimeException("You cannot follow yourself.");
+        }
+
+        if (currentUser.getFollowing().contains(userToFollow)) {
+            throw new RuntimeException("Already following this user.");
+        }
+
+        currentUser.getFollowing().add(userToFollow);
+
+        userRepository.save(currentUser);
+    }
+
+    @Override
+    public void unfollowUser(Long userId) {
+        User currentUser = getCurrentUser();
+
+    User userToUnfollow = userRepository.findById(userId)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+
+    if (currentUser.getId().equals(userToUnfollow.getId())) {
+        throw new RuntimeException("You cannot unfollow yourself.");
+    }
+
+    if (!currentUser.getFollowing().contains(userToUnfollow)) {
+        throw new RuntimeException("You are not following this user.");
+    }
+
+    currentUser.getFollowing().remove(userToUnfollow);
+
+    userRepository.save(currentUser);
     }
 }

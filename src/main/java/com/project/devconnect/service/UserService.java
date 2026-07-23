@@ -10,4 +10,8 @@ public interface UserService {
     RegisterResponse register(RegisterRequest request);
 
     LoginResponse login(LoginRequest request);
+    
+    void followUser(Long userId);
+
+    void unfollowUser(Long userId);
 }
