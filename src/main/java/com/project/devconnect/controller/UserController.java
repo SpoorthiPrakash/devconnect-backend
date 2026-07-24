@@ -7,7 +7,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.project.devconnect.dto.profile.ProfileResponse;
 import com.project.devconnect.service.UserService;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/users")
@@ -22,6 +25,11 @@ public class UserController {
     @GetMapping("/profile")
     public String profile() {
         return "Welcome to DevConnect!";
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ProfileResponse>> getAllUsers() {
+        return ResponseEntity.ok(userService.getAllUsers());
     }
 
     @PostMapping("/{userId}/follow")

@@ -2,6 +2,7 @@ package com.project.devconnect.service.impl;
 
 import com.project.devconnect.dto.RegisterRequest;
 import com.project.devconnect.dto.RegisterResponse;
+import com.project.devconnect.dto.profile.ProfileResponse;
 import com.project.devconnect.entity.User;
 import com.project.devconnect.repository.UserRepository;
 import com.project.devconnect.service.UserService;
@@ -14,6 +15,7 @@ import com.project.devconnect.security.JwtService;
 import com.project.devconnect.exception.ResourceAlreadyExistsException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import java.util.List;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -51,7 +53,7 @@ public class UserServiceImpl implements UserService {
             throw new RuntimeException("Invalid email or password");
         }
         String token = jwtService.generateToken(user.getEmail());
-        return new LoginResponse(token);
+        return new LoginResponse(token, user.getId());
     }
 
     private User getCurrentUser() {
@@ -63,6 +65,21 @@ public class UserServiceImpl implements UserService {
 
     return userRepository.findByEmail(email)
             .orElseThrow(() -> new RuntimeException("User not found"));
+    }
+
+    @Override
+    public List<ProfileResponse> getAllUsers() {
+
+        return userRepository.findAll()
+                .stream()
+                .map(user -> ProfileResponse.builder()
+                        .id(user.getId())
+                        .name(user.getName())
+                        .headline(user.getHeadline())
+                        .company(user.getCompany())
+                        .profileImage(user.getProfileImage())
+                        .build())
+                .toList();
     }
 
     @Override
