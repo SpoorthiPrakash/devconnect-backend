@@ -16,6 +16,7 @@ import com.project.devconnect.exception.ResourceAlreadyExistsException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import java.util.List;
+import com.project.devconnect.dto.ResetPasswordRequest;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -122,5 +123,13 @@ public class UserServiceImpl implements UserService {
     currentUser.getFollowing().remove(userToUnfollow);
 
     userRepository.save(currentUser);
+    }
+    @Override
+    public void resetPassword(ResetPasswordRequest request) {
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
     }
 }

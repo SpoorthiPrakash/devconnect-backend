@@ -7,6 +7,7 @@ import com.project.devconnect.dto.LoginRequest;
 import com.project.devconnect.dto.LoginResponse;
 import com.project.devconnect.security.JwtService;
 import java.util.List;
+import com.project.devconnect.dto.ResetPasswordRequest;
 
 public interface UserService {
     RegisterResponse register(RegisterRequest request);
@@ -18,4 +19,6 @@ public interface UserService {
     void followUser(Long userId);
 
     void unfollowUser(Long userId);
+
+    void resetPassword(ResetPasswordRequest request);
 }
