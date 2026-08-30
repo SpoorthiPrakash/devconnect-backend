@@ -30,4 +30,6 @@ public class ProfileResponse {
     private String profileImage;
 
     private String skills;
+
+    private boolean following;
 }

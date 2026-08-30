@@ -34,7 +34,7 @@ public class LikeServiceImpl implements LikeService {
                 .orElseThrow(() -> new RuntimeException("Post not found"));
 
         if (likeRepository.findByUserAndPost(user, post).isPresent()) {
-            throw new RuntimeException("Post already liked");
+                throw new RuntimeException("Post already liked");
         }
 
         Like like = new Like();
@@ -42,7 +42,7 @@ public class LikeServiceImpl implements LikeService {
         like.setPost(post);
 
         likeRepository.save(like);
-    }
+  }
 
     @Override
     public void unlikePost(Long postId, String email) {

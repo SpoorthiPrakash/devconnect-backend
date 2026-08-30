@@ -71,17 +71,32 @@ public class UserServiceImpl implements UserService {
     @Override
     public List<ProfileResponse> getAllUsers() {
 
-        return userRepository.findAll()
-                .stream()
-                .map(user -> ProfileResponse.builder()
-                        .id(user.getId())
-                        .name(user.getName())
-                        .headline(user.getHeadline())
-                        .company(user.getCompany())
-                        .profileImage(user.getProfileImage())
-                        .build())
-                .toList();
-    }
+    User currentUser = getCurrentUser();
+
+    List<ProfileResponse> users = userRepository.findAll()
+            .stream()
+            .filter(user -> !user.getId().equals(currentUser.getId()))
+            .map(user -> {
+
+                ProfileResponse dto = new ProfileResponse();
+
+                dto.setId(user.getId());
+                dto.setName(user.getName());
+                dto.setHeadline(user.getHeadline());
+                dto.setCompany(user.getCompany());
+                dto.setProfileImage(user.getProfileImage());
+
+                boolean following =
+                        currentUser.getFollowing().contains(user);
+
+                dto.setFollowing(following);
+
+                return dto;
+            })
+            .toList();
+
+    return users;
+}
 
     @Override
     public void followUser(Long userId) {

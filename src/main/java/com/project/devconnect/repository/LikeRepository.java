@@ -14,4 +14,6 @@ public interface LikeRepository extends JpaRepository<Like,Long> {
     long countByPost(Post post);
 
     void deleteByUserAndPost(User user, Post post);
+    
+    boolean existsByUserAndPost(User user, Post post);
 }

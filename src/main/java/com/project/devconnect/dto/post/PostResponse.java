@@ -34,4 +34,8 @@ public class PostResponse {
     private long likes;
 
     private long comments;
+    
+    private boolean likedByCurrentUser;
+
+    private boolean following;
 }

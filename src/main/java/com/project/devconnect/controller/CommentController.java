@@ -53,12 +53,14 @@ public class CommentController {
     }
 
     @DeleteMapping("/api/v1/comments/{commentId}")
-    public ResponseEntity<Void> deleteComment(
-            @PathVariable Long commentId,
-            Authentication authentication) {
+     public ResponseEntity<Void> deleteComment(
+                @PathVariable Long commentId,
+                Authentication authentication) {
 
-        commentService.deleteComment(commentId,
-                authentication.getName());
+        commentService.deleteComment(
+                commentId,
+                authentication.getName()
+        );
 
         return ResponseEntity.noContent().build();
     }

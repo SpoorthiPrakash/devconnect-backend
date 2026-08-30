@@ -83,21 +83,25 @@ public class CommentServiceImpl implements CommentService {
     }
 
     @Override
-    public void deleteComment(Long commentId,
-                              String email) {
-        User loggedInUser = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+    public void deleteComment(Long commentId, String email) {
 
-        Comment comment = commentRepository.findById(commentId)
-                .orElseThrow(() -> new RuntimeException("Comment not found"));
+    Comment comment = commentRepository.findById(commentId)
+            .orElseThrow(() ->
+                    new RuntimeException("Comment not found"));
 
-        if (!comment.getUser().getId().equals(loggedInUser.getId())) {
-            throw new RuntimeException("You are not authorized to delete this comment");
-        }
+    User currentUser = userRepository.findByEmail(email)
+            .orElseThrow(() ->
+                    new RuntimeException("User not found"));
 
-        commentRepository.delete(comment);
+    if (!comment.getUser().getId().equals(currentUser.getId())) {
 
+        throw new RuntimeException(
+                "You are not authorized to delete this comment"
+        );
     }
+
+    commentRepository.delete(comment);
+}
 
     private CommentResponse mapToResponse(Comment comment) {
 
